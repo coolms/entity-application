@@ -8,16 +8,16 @@
 Platform composition over [`coolms/entity`](https://packagist.org/packages/coolms/entity):
 the pieces that need a persistence implementation without naming one.
 
-- `Serializer\ExtrasFlatteningNormalizer` -- lifts an entity's `$extras` bag onto
+- `Serializer\ExtrasFlatteningNormalizer`: lifts an entity's `$extras` bag onto
   the normalized top level and routes writes back into it, filtered by the
   instance-aware schema so a field scoped with `appliesTo` never leaks onto an
   instance it does not apply to. Types claimed through
   `ExtrasNormalizationExclusionInterface` are left alone.
-- `TaggedRepositoryRegistry` / `Resolver\RepositoryEntityAliasResolver` --
+- `TaggedRepositoryRegistry` / `Resolver\RepositoryEntityAliasResolver`:
   alias-to-repository lookup over the tagged repository set.
-- `ReflectionFieldExtractor` / `Field\ReflectionEntityFieldDescriptor` --
+- `ReflectionFieldExtractor` / `Field\ReflectionEntityFieldDescriptor`:
   attribute-driven field description.
-- `Widget\*` -- `entity:find` and `entity:findAll` renderers for coolms/dtmpl.
+- `Widget\*`: `entity:find` and `entity:findAll` renderers for coolms/dtmpl.
 
 Requires the virtual package `coolms/entity-persistence-implementation`, which
 `coolms/entity-doctrine` provides.
@@ -31,7 +31,7 @@ composer require coolms/entity-application coolms/entity-doctrine
 > **The adapter is part of the install, not a second step.** This package
 > requires the virtual `coolms/entity-persistence-implementation`, and only an
 > adapter provides it, so `composer require coolms/entity-application` on its own
-> cannot resolve — Composer reports that the virtual package "could not be found
+> cannot resolve. Composer reports that the virtual package "could not be found
 > in any version", which reads like a broken package rather than a missing
 > argument.
 >
